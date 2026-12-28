@@ -44,7 +44,6 @@
     body {
       font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
       color: var(--ink);
-      /* GPU-cheap multi-stop pastel watercolor (zero expensive filter:blur!) */
       background-color: #ffedf4;
       background-image:
         radial-gradient(circle at 12% 10%, rgba(255, 178, 210, 0.65) 0%, transparent 45%),
@@ -173,7 +172,7 @@
       text-shadow: 0 0 8px rgba(255, 92, 138, 0.65);
     }
 
-    /* Tap sticker stamp (used only when Sticker Mode is toggled ON) */
+    /* Tap sticker stamp */
     .tap-sticker-stamp {
       position: fixed;
       width: 58px;
@@ -381,7 +380,7 @@
 
     .pill-btn:active { transform: scale(0.95); }
 
-    /* ========== GPU-FRIENDLY STICKERS (ZERO LAG DROP-SHADOW!) ========== */
+    /* ========== GPU-FRIENDLY STICKERS ========== */
     .meme-sticker {
       width: 74px;
       height: 74px;
@@ -546,7 +545,7 @@
       line-height: 1.45;
     }
 
-    /* ========== CHAPTER 1: SWIPEABLE PHYSICAL POLAROID DECK ========== */
+    /* ========== CHAPTER 1: SWIPEABLE POLAROID DECK ========== */
     .deck-wrapper {
       max-width: 348px;
       margin: 0 auto 14px;
@@ -668,28 +667,12 @@
       align-items: start;
     }
 
-    .collage-grid .polaroid {
-      padding: 8px 8px 12px;
-    }
+    .collage-grid .polaroid { padding: 8px 8px 12px; }
+    .collage-grid .polaroid::before { width: 54px; height: 16px; top: -8px; }
+    .collage-grid .polaroid img.photo { aspect-ratio: 3 / 3.7; }
+    .collage-grid .polaroid .caption { font-size: 0.82rem; margin-top: 8px; padding: 0 2px; line-height: 1.32; }
 
-    .collage-grid .polaroid::before {
-      width: 54px;
-      height: 16px;
-      top: -8px;
-    }
-
-    .collage-grid .polaroid img.photo {
-      aspect-ratio: 3 / 3.7;
-    }
-
-    .collage-grid .polaroid .caption {
-      font-size: 0.82rem;
-      margin-top: 8px;
-      padding: 0 2px;
-      line-height: 1.32;
-    }
-
-    /* ========== POLAROID BASE (USED IN CHAPTER 2 & 3) ========== */
+    /* ========== POLAROID BASE ========== */
     .polaroid-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -758,10 +741,7 @@
       height: 56px !important;
     }
 
-    .corner-sticker.card-sticker {
-      border-radius: 13px;
-      border-width: 3px;
-    }
+    .corner-sticker.card-sticker { border-radius: 13px; border-width: 3px; }
 
     .cs-br { bottom: -14px; right: 2px; transform: rotate(8deg); --tilt: 8deg; }
     .cs-bl { bottom: -14px; left: 2px; transform: rotate(-10deg); --tilt: -10deg; }
@@ -834,11 +814,8 @@
       line-height: 1.42;
     }
 
-    /* ========== INTERACTIVE HOLD-TO-LOVE HEARTBEAT METER ========== */
-    .hold-card {
-      text-align: center;
-      margin-top: 34px;
-    }
+    /* ========== INTERACTIVE HOLD-FOR-HEARTBEAT METER ========== */
+    .hold-card { text-align: center; margin-top: 34px; }
 
     .hold-ring-wrap {
       position: relative;
@@ -862,12 +839,7 @@
       transform: rotate(-90deg);
     }
 
-    .hold-ring-bg {
-      fill: none;
-      stroke: rgba(255, 143, 184, 0.24);
-      stroke-width: 8;
-    }
-
+    .hold-ring-bg { fill: none; stroke: rgba(255, 143, 184, 0.24); stroke-width: 8; }
     .hold-ring-fg {
       fill: none;
       stroke: url(#holdGrad);
@@ -899,9 +871,7 @@
       box-shadow: 0 0 28px rgba(255, 92, 138, 0.65);
     }
 
-    .hold-ring-wrap.done .hold-heart-btn {
-      animation: donePulse 1.6s ease-in-out infinite;
-    }
+    .hold-ring-wrap.done .hold-heart-btn { animation: donePulse 1.6s ease-in-out infinite; }
 
     @keyframes donePulse {
       0%, 100% { transform: scale(1); }
@@ -916,12 +886,7 @@
       margin-bottom: 4px;
     }
 
-    .hold-msg {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--soft-ink);
-      min-height: 22px;
-    }
+    .hold-msg { font-size: 0.9rem; font-weight: 600; color: var(--soft-ink); min-height: 22px; }
 
     /* ========== INTERACTIVE BIRTHDAY NOTE JAR ========== */
     .jar-card { text-align: center; }
@@ -998,13 +963,7 @@
       100% { transform: rotate(0deg) scale(1); }
     }
 
-    .jar-counter {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--rose);
-      margin-top: 6px;
-      opacity: 0.92;
-    }
+    .jar-counter { font-size: 0.82rem; font-weight: 700; color: var(--rose); margin-top: 6px; opacity: 0.92; }
 
     /* ========== POP-OUT PAPER CHIT OVERLAY ========== */
     #chit-overlay {
@@ -1076,13 +1035,7 @@
       margin-bottom: 14px;
     }
 
-    #chit-text {
-      font-size: 1.06rem;
-      font-weight: 700;
-      line-height: 1.62;
-      color: #472836;
-      margin-bottom: 20px;
-    }
+    #chit-text { font-size: 1.06rem; font-weight: 700; line-height: 1.62; color: #472836; margin-bottom: 20px; }
 
     .chit-close-btn {
       border: none;
@@ -1100,13 +1053,7 @@
 
     .chit-close-btn:active { transform: scale(0.94); }
 
-    .chit-sub-hint {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #724e5e;
-      opacity: 0.78;
-      margin-top: 11px;
-    }
+    .chit-sub-hint { font-size: 0.76rem; font-weight: 600; color: #724e5e; opacity: 0.78; margin-top: 11px; }
 
     /* Runaway Quiz */
     .quiz-card {
@@ -1222,12 +1169,7 @@
       margin-bottom: 8px;
     }
 
-    .scratch-prize p {
-      font-size: 0.85rem;
-      line-height: 1.48;
-      color: #724e5e;
-      font-weight: 600;
-    }
+    .scratch-prize p { font-size: 0.85rem; line-height: 1.48; color: #724e5e; font-weight: 600; }
 
     #scratch-canvas {
       position: absolute;
@@ -1241,12 +1183,7 @@
 
     #scratch-canvas.cleared { opacity: 0; pointer-events: none; }
 
-    #scratch-status {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--rose);
-      min-height: 22px;
-    }
+    #scratch-status { font-size: 0.85rem; font-weight: 700; color: var(--rose); min-height: 22px; }
 
     .scratch-skip {
       background: none;
@@ -1431,13 +1368,7 @@
       transition: background 0.9s ease, border-color 0.9s ease;
     }
 
-    .letter-divider {
-      font-size: 0.85rem;
-      letter-spacing: 0.18em;
-      color: #ff80ab;
-      margin-bottom: 12px;
-      opacity: 0.9;
-    }
+    .letter-divider { font-size: 0.85rem; letter-spacing: 0.18em; color: #ff80ab; margin-bottom: 12px; opacity: 0.9; }
 
     .final-letter-lead {
       font-family: 'Playfair Display', serif;
@@ -1448,12 +1379,7 @@
       font-weight: 600;
     }
 
-    .final-letter-box p {
-      font-size: 0.95rem;
-      line-height: 1.82;
-      color: var(--ink);
-      font-weight: 600;
-    }
+    .final-letter-box p { font-size: 0.95rem; line-height: 1.82; color: var(--ink); font-weight: 600; }
 
     /* ========== BLOOMING ROSE & ANIMATED "I LOVE YOU ABU" FINALE ========== */
     .love-finale-wrap {
@@ -1467,13 +1393,7 @@
       transition: background 0.9s ease, border-color 0.9s ease;
     }
 
-    .bloom-rose-svg {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 6px;
-      display: block;
-      overflow: visible;
-    }
+    .bloom-rose-svg { width: 76px; height: 76px; margin: 0 auto 6px; display: block; overflow: visible; }
 
     .rose-leaf-l, .rose-leaf-r,
     .rose-outer, .rose-mid, .rose-inner {
@@ -1568,10 +1488,7 @@
 
     #secret-letter.revealed .love-sparkles { opacity: 1; }
 
-    .love-sparkles span {
-      display: inline-block;
-      animation: twinkle 2.2s ease-in-out infinite;
-    }
+    .love-sparkles span { display: inline-block; animation: twinkle 2.2s ease-in-out infinite; }
     .love-sparkles span:nth-child(2) { animation-delay: 0.5s; font-size: 1.15rem; }
     .love-sparkles span:nth-child(3) { animation-delay: 1s; }
 
@@ -1655,11 +1572,7 @@
       transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease;
     }
 
-    .fab.active {
-      background: linear-gradient(135deg, #ff6c9e, #ff9a8b);
-      color: #fff;
-    }
-
+    .fab.active { background: linear-gradient(135deg, #ff6c9e, #ff9a8b); color: #fff; }
     .fab:active { transform: scale(0.92); }
 
     /* Lightbox */
@@ -1994,11 +1907,11 @@
           <div class="final-letter-lead">Happy Birthday re, Prantika. 🤍</div>
           <p>
             Kono karon chara-i amar boring din tui kemne jani bachai des.<br />
-            Aaj theke to officially 20—teenage sesh! Ekhon theke burir moto boro manush hoiya thakbi, na kita ager moto paglami cholbo? 🤨<br /><br />
-            Tor loge chup koira boiya thaka houk, ba amar faltu joke-e haissha lutoputi—tore chara kicchu-i ar ager moto bhalo lage na.<br />
-            Notun bochore tor sob canvas ar-o rongin hok, ar moner sob shopno ek ek kore puron hok.<br /><br />
-            Sotti koitasi—tui erokom-e thakis, ekdom bodlais na. Tui khali emon-e amar loge thakis, baki sob ami deikkha nimu.<br />
-            Happy 20th Birthday, amar sobcheye priyo manush.
+            Aaj thikka tui to 20 hoiya gesos—teenage sesh! Ekhon thikka burir moto boro manush hoibe ni, na kita ager moto paglami cholbo? 🤨<br /><br />
+            Tor loge chup koira boiya thaka houk, ba amar faltu joke-e haissha lutoputi—tore chara kicchu ar ager moto bhalo lage na.😭😭<br />
+            Notun bochore tor sob canvas aro rongin hok, ar moner shob hawasi idea ti shofol houk.<br /><br />
+            Sotti koitasi—tui emnei thakis, ekdom bodlais na. Tui khali emon-e amar loge thakis,😘😘😘<br />
+            Happy 20th Birthday, amar sobcheye priyo manush. abu
           </p>
 
           <!-- Blooming Rose + Animated "I love you Abu" Finale -->
@@ -2136,6 +2049,8 @@
     // =========================================================================
     const bgCanvas = document.getElementById('bg-canvas');
     const bgCtx = bgCanvas.getContext('2d', { alpha: true });
+    const burstCanvas = document.getElementById('burst-canvas');
+    const burstCtx = burstCanvas.getContext('2d', { alpha: true });
     let bgW = 0, bgH = 0;
 
     function resizeCanvases() {
@@ -2150,12 +2065,8 @@
       burstCanvas.height = Math.round(bgH * dpr);
       burstCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-
-    const burstCanvas = document.getElementById('burst-canvas');
-    const burstCtx = burstCanvas.getContext('2d', { alpha: true });
     resizeCanvases();
 
-    // Ambient hearts & petals
     const petals = [];
     const floatHearts = [];
     const stars = [];
@@ -2276,7 +2187,7 @@
     });
 
     // =========================================================================
-    // 2. ON-DEMAND BURST CANVAS (ZERO DOM CHURN ON TAP!)
+    // 2. ON-DEMAND BURST CANVAS
     // =========================================================================
     const bursts = [];
     let burstActive = false;
@@ -2323,7 +2234,6 @@
       }
     }
 
-    // Safe confetti helper
     function fireHearts(count = 44, origin = { y: 0.62 }) {
       if (typeof confetti !== 'function') return;
       try {
@@ -2510,7 +2420,6 @@
     document.getElementById('deck-next').addEventListener('click', () => stepDeck(1));
     document.getElementById('deck-prev').addEventListener('click', () => stepDeck(-1));
 
-    // Smooth horizontal touch/mouse drag on top Polaroid
     let dragStartX = 0, dragStartY = 0, dragDx = 0, isDraggingCard = false, lockHorizontal = null;
     deckStage.addEventListener('pointerdown', (e) => {
       if (e.target.closest('.meme-sticker, .card-sticker')) return;
@@ -2586,7 +2495,7 @@
       holdWrap.classList.add('done');
       holdRing.style.strokeDashoffset = '0';
       holdPct.textContent = '∞%';
-      holdMsg.textContent = 'Meter broken—tor jonno infinite 🥹❤';
+      holdMsg.textContent = 'Meter broken—tor ligga infinite 🥹❤';
       buzz([35, 30, 65]);
       const rect = holdWrap.getBoundingClientRect();
       spawnCanvasBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
@@ -2615,7 +2524,7 @@
       }
       isHolding = true;
       holdWrap.classList.add('holding');
-      holdValue = Math.min(100, holdValue + 14); // Quick boost so taps also progress!
+      holdValue = Math.min(100, holdValue + 14);
       if (holdValue >= 100) { finishHold(); return; }
       updateHoldUI();
       buzz(15);
@@ -2631,7 +2540,7 @@
     });
 
     // =========================================================================
-    // 8. BOTTOM DOCK CONTROLS (POP, STICKERS, DAYLIGHT/NIGHT, MUSIC)
+    // 8. BOTTOM DOCK CONTROLS
     // =========================================================================
     document.getElementById('party-pop').addEventListener('click', () => {
       buzz(20);
@@ -2670,7 +2579,6 @@
       document.getElementById('stamp-label').textContent = stickerStampMode ? 'Stamp ON' : 'Stickers';
     });
 
-    // Squishy bounce on tapping any sticker
     document.addEventListener('click', (e) => {
       const st = e.target.closest('.meme-sticker, .card-sticker');
       if (!st) return;
@@ -2682,7 +2590,6 @@
       spawnCanvasBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 7);
     });
 
-    // Scroll reveal animations
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -2693,7 +2600,6 @@
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Flip cards
     document.querySelectorAll('.flip-card').forEach(card => {
       card.addEventListener('click', () => {
         buzz(12);
@@ -3001,7 +2907,6 @@
       });
       cakePrompt.textContent = 'Wish made! 🌹 Read your note below';
 
-      // Dim into romantic starry twilight sky
       setTwilight(true);
       themeToggle.style.display = 'flex';
 
